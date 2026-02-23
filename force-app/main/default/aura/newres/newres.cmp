@@ -1,0 +1,9 @@
+<aura:component implements="force:appHostable,flexipage:availableForAllPageTypes,flexipage:availableForRecordHome,force:hasRecordId" access="global">
+    <ltng:require  scripts="{!join(',', $Resource.highchart,
+                            $Resource.jq,
+                            $Resource.Highchartsexport)}" 
+                  afterScriptsLoaded="{!c.afterScriptsLoaded}"/>
+
+    <div id="container" aura:id="container" style="width:100%;margin: 0 auto" />
+
+</aura:component>

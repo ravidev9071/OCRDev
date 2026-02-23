@@ -1,0 +1,8 @@
+<aura:component>
+    <aura:attribute name="firstName" type="String" default="Ravi"/>
+    <aura:attribute name="lastName" type="String"/>
+    <h1>Hello</h1>
+    {!v.firstName}
+    {!v.lastName}
+    
+</aura:component>

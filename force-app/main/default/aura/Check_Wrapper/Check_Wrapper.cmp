@@ -1,0 +1,21 @@
+<aura:component controller="Wrapper_Test" implements="force:appHostable,flexipage:availableForAllPageTypes,flexipage:availableForRecordHome,force:hasRecordId,forceCommunity:availableForAllPageTypes,force:lightningQuickAction" access="global" >
+	   
+    <aura:handler name="init" value="{!this}" action="{!c.doInit}"/>
+    <aura:attribute name="Account" type="String"/>
+    
+    {!v.Account.str}<br/>
+    {!v.Account.a}<br/>
+   
+    <center style="font-size:30px;color:blue;font-weight:bold">{!v.Account.acc.Name}</center>
+    <h1>Relate list of Account</h1>
+    <table>
+        <tr>
+            <td>{!v.Account.conlist[0].LastName}</td>
+            <td> {!v.Account.conlist[0].Email}</td>
+        </tr>
+    </table>
+    
+    
+    <lightning:spinner aura:id="spinner" variant="brand" size="medium"/>
+    
+</aura:component>

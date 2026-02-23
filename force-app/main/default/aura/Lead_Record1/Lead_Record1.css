@@ -1,0 +1,11 @@
+.THIS {
+}
+.THIS a.slds-th__action.slds-text-link_reset{
+      background-color: #e8e8e8;
+}
+.THIS span.slds-truncate{
+        font-size: 12px;
+}
+.THIS th.slds-is-resizable.slds-is-sortable{
+  background-color: #d3f1d3 
+}

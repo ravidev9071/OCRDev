@@ -1,0 +1,139 @@
+<aura:component implements="force:appHostable,flexipage:availableForAllPageTypes,flexipage:availableForRecordHome,force:hasRecordId" access="global" >
+    <div class="slds-p-around--none slds-panel__section">
+        
+        <div class="slds-section slds-is-open">
+            <div class="slds-grid slds-grid slds-wrap slds-grid--pull-padded">
+             <div class="slds-p-horizontal--small slds-size--1-of-2">
+                    <div class="slds-form-element slds-hint-parent slds-has-divider--bottom slds-p-around--x-small hasDiv">
+                        <label class="slds-form-element__label"> {!v.labels.name}Ravi </label>
+                        <div class="slds-form-element__control" style="min-height: 18px;">
+                            <aura:if isTrue="{!v.isEditPage}">
+                                <ui:inputText class="slds-output" value="{!v.Vehicle.Name}" />
+                                <aura:set attribute="else">
+                                    <ui:outputText class="slds-output" value="{!v.Vehicle.Name}" />
+                                    <span class="slds-float--right litIcon editIcon" onclick="{!c.changeEditLayout}">
+                                        <lightning:icon iconName="utility:edit" size="xx-small" alternativeText="Indicates approval"/>
+                                    </span>
+                                </aura:set>
+                            </aura:if> 
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="slds-p-horizontal--small slds-size--1-of-2">
+                    <div class="slds-form-element slds-hint-parent slds-has-divider--bottom slds-p-around--x-small hasDiv">
+                        <label class="slds-form-element__label"> {!v.labels.type__c}Ravi </label>
+                        <div class="slds-form-element__control" style="min-height: 18px;">
+                            <ui:outputText class="slds-output" value="{!v.Vehicle.Type__c}" />
+                            <span class="slds-float--right litIcon editIcon" onclick="{!c.changeEditLayout}">
+                                <lightning:icon iconName="utility:edit" size="xx-small" alternativeText="Indicates approval"/>
+                            </span>
+                        </div>
+                        
+                    </div>
+                </div>
+                
+                <div class="slds-p-horizontal--small slds-size--1-of-2">
+                    <div class="slds-form-element slds-hint-parent slds-has-divider--bottom slds-p-around--x-small hasDiv">
+                        <label class="slds-form-element__label"> {!v.labels.color__c}Ravi </label>
+                        <div class="slds-form-element__control" style="min-height: 18px;">
+                            <aura:if isTrue="{!v.isEditPage}">
+                                <ui:inputText class="slds-output" value="{!v.Vehicle.Color__c}" />
+                                <aura:set attribute="else">
+                                    <ui:outputText class="slds-output" value="{!v.Vehicle.Color__c}" />
+                                    <span class="slds-float--right litIcon editIcon" onclick="{!c.changeEditLayout}">
+                                        <lightning:icon iconName="utility:edit" size="xx-small" alternativeText="Indicates approval"/>
+                                    </span>
+                                </aura:set>
+                            </aura:if>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="slds-p-horizontal--small slds-size--1-of-2">
+                    <div class="slds-form-element slds-hint-parent slds-has-divider--bottom slds-p-around--x-small hasDiv">
+                        <label class="slds-form-element__label"> {!v.labels.year__c} Ravi</label>
+                        <div class="slds-form-element__control" style="min-height: 18px;">
+                            <aura:if isTrue="{!v.isEditPage}">
+                                <ui:inputNumber class="slds-output" value="{!v.Vehicle.Year__c}" />
+                                <aura:set attribute="else">
+                                    <ui:outputNumber class="slds-output" value="{!v.Vehicle.Year__c}" />
+                                    <span class="slds-float--right litIcon editIcon" onclick="{!c.changeEditLayout}">
+                                        <lightning:icon iconName="utility:edit" size="xx-small" alternativeText="Indicates approval"/>
+                                    </span>
+                                </aura:set>
+                            </aura:if>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="slds-p-horizontal--small slds-size--1-of-2">
+                    <div class="slds-form-element slds-hint-parent slds-has-divider--bottom slds-p-around--x-small hasDiv">
+                        <label class="slds-form-element__label"> {!v.labels.license_plate__c}Ravi </label>
+                        <div class="slds-form-element__control" style="min-height: 18px;">
+                            <aura:if isTrue="{!v.isEditPage}">
+                                <ui:inputText class="slds-output" value="{!v.Vehicle.License_plate__c}" />
+                                <aura:set attribute="else">
+                                    <ui:outputText class="slds-output" value="{!v.Vehicle.License_plate__c}" />
+                                    <span class="slds-float--right litIcon editIcon" onclick="{!c.changeEditLayout}">
+                                        <lightning:icon iconName="utility:edit" size="xx-small" alternativeText="Indicates approval"/>
+                                    </span>
+                                </aura:set>
+                            </aura:if>
+                        </div>
+                    </div>
+                </div>
+                
+            </div>
+            
+            
+            <div class="slds-section slds-is-open">
+                
+                <h3 class="slds-section__title">
+                    <button class="slds-button slds-section__title-action"> Car Info </button>
+                </h3>
+                
+                <div class="slds-p-horizontal--small slds-size--1-of-2">
+                    <div class="slds-form-element slds-hint-parent slds-has-divider--bottom slds-p-around--x-small hasDiv">
+                        <label class="slds-form-element__label"> {!v.labels.number_of_car_doors__c}Ravi </label>
+                        <div class="slds-form-element__control" style="min-height: 18px;">
+                            <aura:if isTrue="{!v.isEditPage}">
+                                <ui:inputSelect aura:id="nums" change="{!c.onSelectChange}">
+                                    <aura:iteration items="{!v.numberOfDoors}" var="num">
+                                        <aura:if isTrue="{!v.Vehicle.Number_of_car_doors__c == num}">
+                                            <ui:inputSelectOption text="{!num}" label="{!num}" value="true"/>
+                                            <aura:set attribute="else">
+                                                <ui:inputSelectOption text="{!num}" label="{!num}"/>
+                                            </aura:set>
+                                        </aura:if>
+                                    </aura:iteration>
+                                </ui:inputSelect>
+                                <aura:set attribute="else">
+                                    <ui:outputText class="slds-output" value="{!v.Vehicle.Number_of_car_doors__c}" />
+                                    <span class="slds-float--right litIcon editIcon" onclick="{!c.changeEditLayout}">
+                                        <lightning:icon iconName="utility:edit" size="xx-small" alternativeText="Indicates approval"/>
+                                    </span>
+                                </aura:set>
+                            </aura:if>
+                        </div>
+                    </div>
+                </div>
+                
+            </div>
+            
+            
+        </div>
+        
+        <aura:if isTrue="{!v.isEditPage}">
+            <div class="slds-align--absolute-center">
+                <button type="button" class="slds-button slds-button--neutral slds-m-around--medium" onclick="{!c.clickCancel}" aura:id="btnCancel">
+                    Cancel
+                </button> 
+                <button type="button" class="slds-button slds-button--brand slds-m-around--medium" onclick="{!c.clickSave}" aura:id="btnSave">
+                    Save
+                </button>
+            </div> 
+        </aura:if>
+        
+    </div>
+</aura:component>

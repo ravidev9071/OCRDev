@@ -1,5 +1,5 @@
 global class LightningLoginFormController {
-/*
+
     public LightningLoginFormController() {
         
     }
@@ -43,10 +43,23 @@ global class LightningLoginFormController {
         return authConfig.getForgotPasswordUrl();
     }
     
+    @TestVisible
     private static Auth.AuthConfiguration getAuthConfig(){
         Id networkId = Network.getNetworkId();
         Auth.AuthConfiguration authConfig = new Auth.AuthConfiguration(networkId,'');
         return authConfig;
     }
-*/
+
+    @AuraEnabled
+    global static String setExperienceId(String expId) {
+        // Return null if there is no error, else it will return the error message 
+        try {
+            if (expId != null) {
+                Site.setExperienceId(expId);
+            }
+            return null; 
+        } catch (Exception ex) {
+            return ex.getMessage();            
+        }
+    }   
 }

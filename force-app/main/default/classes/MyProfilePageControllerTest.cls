@@ -20,6 +20,14 @@
             System.assert(controller.getIsEdit() == false);
             
             System.assert(Page.ChangePassword.getUrl().equals(controller.changePassword().getUrl()));
+            
+            String randFax = Math.rint(Math.random() * 1000) + '5551234';
+            controller.getUser().Fax = randFax;
+            controller.save();
+            System.assert(controller.getIsEdit() == false);
+            
+            currentUser = [Select id, fax from User where id =: currentUser.Id];
+            System.assert(currentUser.fax == randFax);
         } else {
             User existingPortalUser = existingPortalUsers[0];
             String randFax = Math.rint(Math.random() * 1000) + '5551234';
@@ -37,7 +45,6 @@
                 controller.getUser().Fax = randFax;
                 controller.save();
                 System.assert(controller.getIsEdit() == false);
-                 
             }
 
             // verify that the user was updated
@@ -45,30 +52,4 @@
             System.assert(existingPortalUser.fax == randFax);
         }
     }
-
-
-//
- 
-	static testMethod void testMethodSave() {
-        
-		Test.StartTest(); 
-			try
-			{
-				MyProfilePageController  contrObj = new MyProfilePageController ();
-                User currentUser = [select id, title, firstname, lastname, email, phone, mobilephone, fax, street, city, state, postalcode, country
-                                FROM User WHERE id =: UserInfo.getUserId()];
-        System.assertEquals(currentUser.Id, contrObj.getUser().Id, 'Did not successfully load the current user');
-				Boolean b = contrObj.getIsEdit();
-				contrObj.edit();
-				contrObj.cancel();
-				contrObj.save(); 
-				contrObj.changePassword(); 
-			}Catch(DmlException ee)
-			{
-                
-            }	
-		Test.StopTest();
-	}
-
-	
 }

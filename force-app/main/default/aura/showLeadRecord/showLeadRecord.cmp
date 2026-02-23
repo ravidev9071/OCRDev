@@ -1,0 +1,254 @@
+<aura:component controller="LeadController">
+    <aura:handler name="init" value="{!this}" action="{!c.doInit}"/>
+    <aura:attribute name="Lead" type="Lead[]"/>
+    <aura:attribute name="FirstName" type="String"/>
+    <aura:attribute name="LastName" type="String"/>
+    <aura:attribute name="Company" type="String"/>
+    <aura:attribute name="Phone" type="String"/>
+    <aura:attribute name="Email" type="String"/>
+    <aura:attribute name="Street" type="String"/>
+    <aura:attribute name="City" type="String"/>
+    
+    <lightning:layout horizontalAlign="center">
+        <lightning:layoutItem size="3" padding="">
+            <lightning:input aura:id="txtget" 
+                             name="Search"
+                             onchange="{!c.searchcompany}"
+                             placeholder="Enter company name ......"
+                             />
+        </lightning:layoutItem>
+        <lightning:layoutItem size="2" padding="">
+            <div class="slds-p-top_medium">
+                <lightning:buttonIcon iconName="utility:search" 
+                                      variant="brand" 
+                                      onclick="{!c.searchcompany}"
+                                      alternativeText="Search" />
+            </div>
+        </lightning:layoutItem>
+    </lightning:layout>
+    <br/>
+    <br/>
+    <br/>
+    
+    <table class="slds-table slds-table_cell-buffer slds-table_bordered">
+        <thead>
+            <tr class="slds-line-height_reset">
+                <th class="" scope="col">
+                    <div class="slds-truncate" title="Opportunity Name">Opportunity Name</div>
+                </th>
+                <th class="" scope="col">
+                    <div class="slds-truncate" title="Account Name">Account Name</div>
+                </th>
+                <th class="" scope="col">
+                    <div class="slds-truncate" title="Close Date">Close Date</div>
+                </th>
+                <th class="" scope="col">
+                    <div class="slds-truncate" title="Stage">Stage</div>
+                </th>
+                <th class="" scope="col">
+                    <div class="slds-truncate" title="Confidence">Confidence</div>
+                </th>
+                <th class="" scope="col">
+                    <div class="slds-truncate" title="Amount">Amount</div>
+                </th>
+                <th class="" scope="col">
+                    <div class="slds-truncate" title="Contact">Contact</div>
+                </th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr class="slds-hint-parent">
+                <th data-label="Opportunity Name" scope="row">
+                    <div class="slds-truncate" title="Cloudhub">
+                        <a href="javascript:void(0);" tabindex="-1">Cloudhub</a>
+                    </div>
+                </th>
+                <td data-label="Account Name">
+                    <div class="slds-truncate" title="Cloudhub">Cloudhub</div>
+                </td>
+                <td data-label="Close Date">
+                    <div class="slds-truncate" title="4/14/2015">4/14/2015</div>
+                </td>
+                <td data-label="Prospecting">
+                    <div class="slds-truncate" title="Prospecting">Prospecting</div>
+                </td>
+                <td data-label="Confidence">
+                    <div class="slds-truncate" title="20%">20%</div>
+                </td>
+                <td data-label="Amount">
+                    <div class="slds-truncate" title="$25k">$25k</div>
+                </td>
+                <td data-label="Contact">
+                    <div class="slds-truncate" title="jrogers@cloudhub.com">
+                        <a href="javascript:void(0);" tabindex="-1">jrogers@cloudhub.com</a>
+                    </div>
+                </td>
+            </tr>
+            <tr class="slds-hint-parent">
+                <th data-label="Opportunity Name" scope="row">
+                    <div class="slds-truncate" title="Cloudhub + Anypoint Connectors">
+                        <a href="javascript:void(0);" tabindex="-1">Cloudhub + Anypoint Connectors</a>
+                    </div>
+                </th>
+                <td data-label="Account Name">
+                    <div class="slds-truncate" title="Cloudhub">Cloudhub</div>
+                </td>
+                <td data-label="Close Date">
+                    <div class="slds-truncate" title="4/14/2015">4/14/2015</div>
+                </td>
+                <td data-label="Prospecting">
+                    <div class="slds-truncate" title="Prospecting">Prospecting</div>
+                </td>
+                <td data-label="Confidence">
+                    <div class="slds-truncate" title="20%">20%</div>
+                </td>
+                <td data-label="Amount">
+                    <div class="slds-truncate" title="$25k">$25k</div>
+                </td>
+                <td data-label="Contact">
+                    <div class="slds-truncate" title="jrogers@cloudhub.com">
+                        <a href="javascript:void(0);" tabindex="-1">jrogers@cloudhub.com</a>
+                    </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <br/><br/>
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+        <table class="slds-table slds-table_cell-buffer slds-table_bordered">
+            <thead>
+                <tr class="slds-line-height_reset">
+                    <th class="" scope="col">
+                        <div class="slds-truncate" title="Master">Master</div>
+                    </th>
+                    <th class="" scope="col">
+                        <div class="slds-truncate" title="First Name">First Name</div>
+                    </th>
+                    <th class="" scope="col">
+                        <div class="slds-truncate" title="Last Name">Last Name</div>
+                    </th>
+                    <th class="" scope="col">
+                        <div class="slds-truncate" title="Company">Company</div>
+                    </th>
+                    <th class="" scope="col">
+                        <div class="slds-truncate" title="Email">Email</div>
+                    </th>
+                    <th class="" scope="col">
+                        <div class="slds-truncate" title="Phone">Phone</div>
+                    </th>
+                    <th class="" scope="col">
+                        <div class="slds-truncate" title="Street">Street</div>
+                    </th>
+                    <th class="" scope="col">
+                        <div class="slds-truncate" title="City">City</div>
+                    </th>
+                </tr>
+            </thead>
+            <tbody>
+                <aura:iteration items="{!v.Lead}" var="lead" indexVar="index">
+                    <tr class="slds-hint-parent">
+                        <td data-label="Master">
+                            <label class="slds-checkbox">
+                                <ui:inputCheckbox aura:id="master"  name="{!index}" value="" change="{!c.masterrec}" text=""/>
+                                <span class="slds-checkbox--faux" />
+                                <span class="slds-form-element__label"></span>
+                            </label>
+                        </td>
+                        <td data-label="First Name">
+                            <label class="slds-checkbox">
+                                <ui:inputCheckbox aura:id="checkContact1"  value="" name="{!index}" change="{!c.handleSelectAllContact}" text="{!lead.FirstName}"/>
+                                <span class="slds-checkbox--faux" />
+                                <span class="slds-form-element__label"></span>
+                                {!lead.FirstName}
+                            </label>
+                        </td>
+                        <td data-label="Last Name">
+                            <label class="slds-checkbox">
+                                <ui:inputCheckbox aura:id="checkContact" value="" name="{!index}" change="{!c.Lastname}" text="{!lead.LastName}"/>
+                                <span class="slds-checkbox--faux" />
+                                <span class="slds-form-element__label"></span>
+                                {!lead.LastName}
+                            </label>
+                        </td>
+                        <td data-label="Company">
+                            <label class="slds-checkbox">
+                                <ui:inputCheckbox aura:id="checkContact2" value="" name="{!index}" change="{!c.Company}" text="{!lead.Company}"/>
+                                <span class="slds-checkbox--faux" />
+                                <span class="slds-form-element__label"></span>
+                                {!lead.Company}
+                            </label>
+                        </td>
+                        <td data-label="Email">
+                            <div class="slds-truncate" title="Email">
+                                <div class="" title="{! lead.Email }">
+                                    <a href="javascript:void(0);" tabindex="-1"> {! lead.Email }</a>
+                                </div>
+                            </div>
+                        </td>
+                        <td data-label="Phone">
+                            <label class="slds-checkbox">
+                                <ui:inputCheckbox aura:id="checkContact3" name="{!index}" value="" change="{!c.Phone}" text="{!lead.Phone}"/>
+                                <span class="slds-checkbox--faux" />
+                                <span class="slds-form-element__label"></span>
+                                {!lead.Phone}
+                            </label>
+                        </td>
+                        <td data-label="Street">
+                            <div class="slds-truncate" title="Street">
+                                <div class="" title="{! lead.Street }">{! lead.Street }
+                                </div>
+                            </div>
+                        </td>
+                        <td data-label="City">
+                            <div class="slds-truncate" title="City">
+                                <div class="" title="{! lead.City }">{! lead.City }
+                                </div>
+                            </div>
+                        </td>
+                    </tr>
+                </aura:iteration>
+            </tbody>
+        </table>
+    
+    <br/><br/>
+   
+    
+    <div class="slds-grid slds-wrap" style="background-color: #d3f1d3;">
+        <div class="slds-col slds-size_1-of-12">
+            <div class="slds-truncate">Final</div>
+        </div>
+        <div class="slds-col slds-size_1-of-12">
+            <div class="slds-truncate">{!v.FirstName}</div>
+        </div>
+        <div class="slds-col slds-size_1-of-12">
+            <div class="slds-truncate">{!v.LastName}</div>
+        </div>
+        <div class="slds-col slds-size_2-of-12">
+            <div class="slds-truncate">{!v.Company}</div>
+        </div>
+        <div class="slds-col slds-size_2-of-12">
+            <div class="slds-truncate">{!v.Email}</div>
+        </div>
+        <div class="slds-col slds-size_2-of-12">
+            <div class="slds-truncate">{!v.Phone}</div>      
+        </div>
+        <div class="slds-col slds-size_2-of-12">
+            <div class="slds-truncate">{!v.Street}</div>      
+        </div>
+        <div class="slds-col slds-size_1-of-12">
+            <div class="slds-truncate">{!v.City}</div>   
+        </div>
+    </div>
+    
+</aura:component>

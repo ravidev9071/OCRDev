@@ -1,0 +1,9 @@
+<aura:component implements="force:appHostable,flexipage:availableForAllPageTypes" access="global" >
+    <div class="slds-size_1-of-1 errorText">
+    	Now, when you change the orientation from here and click the back button, the Highchart's width and height does not change.
+	</div>
+    <div class="slds-size_1-of-1 errorText">
+        This issue was not present prior to Salesforce Winter '18 release.
+    </div>
+    
+</aura:component>

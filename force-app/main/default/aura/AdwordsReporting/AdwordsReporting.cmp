@@ -1,0 +1,4 @@
+<aura:component implements="force:appHostable">
+    <h1>hello</h1>
+        
+</aura:component>

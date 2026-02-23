@@ -1,0 +1,7 @@
+.THIS .responsive{
+    height: 400px !important;
+    min-width: 360px !important; 
+    max-width: 800px !important;
+    margin: 10px auto !important;	
+    width: 100% !important;
+}

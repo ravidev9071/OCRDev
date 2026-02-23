@@ -1,0 +1,3 @@
+<aura:component >
+	 <lightning:input type="date" name="input1" label="Enter a date" />
+</aura:component>

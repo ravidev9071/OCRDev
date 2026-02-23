@@ -1,0 +1,21 @@
+.THIS {
+    
+}
+.THIS .T{
+    margin-left: -634px!important;
+}
+.THIS .Email{
+    margin-left: -279px !important;
+}
+
+.THIS .phone{
+    margin-left: -29pc !important;;
+}
+.THIS table.slds-table.slds-table--bordered.slds-table--cell-buffer{
+    background-color: #e8f8ff;
+}
+
+.THIS table.slds-table.slds-table--bordered.slds-table--cell-buffer
+{
+    border-spacing: 3px;
+}

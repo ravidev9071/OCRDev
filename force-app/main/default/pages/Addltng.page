@@ -1,0 +1,18 @@
+<apex:page >
+    
+    <apex:includeLightning />    
+    <apex:includeScript value="/lightning/lightning.out.js" />
+    <div id="LightningComponentid" />    
+    <script>
+    $Lightning.use("c:AddVFApp", function() {
+        $Lightning.createComponent("c:AddVF",
+                                   { 
+                                   },
+                                   "LightningComponentid",
+                                   function(cmp) {
+                                       alert(cmp)
+                                       console.log('Display Lightning component in visualforce page');
+                                   });
+    });
+    </script>
+</apex:page>

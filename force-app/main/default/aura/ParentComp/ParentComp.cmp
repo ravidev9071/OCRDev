@@ -1,0 +1,6 @@
+<aura:component >
+	 <aura:handler name="regInChild" event="c:CompEvent" action="{!c.doHandleFromChild}"/>
+    <aura:attribute name="parentMessage" type="String" />
+    <c:ChildComp/>
+    {!v.parentMessage}
+</aura:component>
