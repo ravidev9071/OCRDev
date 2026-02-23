@@ -1,25 +1,16 @@
 public with Sharing class lookupfieldController {    
     @AuraEnabled
     public static List<sObject> GetRecentRecords(String ObjectName, List<String> ReturnFields, Integer MaxResults) {
-          //Added for Quality check
-        List<String> returnFieldsAccessible=new List<String>();
+        
         List<Id> recentIds = new List<Id>();
         for(RecentlyViewed recent : [SELECT Id FROM RecentlyViewed WHERE Type = :ObjectName ORDER BY LastViewedDate DESC LIMIT :MaxResults]) {
             recentIds.add(recent.Id);
         }
-        //Added for Quality check
-        for(String field:ReturnFields){
-            if(isSafeField(field,ObjectName)){
-                returnFieldsAccessible.add(field);
-            }
-
-        }
         
         String sQUERY = 'SELECT Id, ';
 
-         //Added for Quality check
-        if (returnFieldsAccessible != null && returnFieldsAccessible.Size() > 0) {
-            sQuery += String.join(returnFieldsAccessible, ',');
+        if (ReturnFields != null && ReturnFields.Size() > 0) {
+            sQuery += String.join(ReturnFields, ',');
         } else {
             sQuery += 'Name';   
         }
@@ -34,20 +25,9 @@ public with Sharing class lookupfieldController {
     @AuraEnabled
     public static List<sObject> SearchRecords(String ObjectName, List<String> ReturnFields, List<String> QueryFields, String SearchText, String SortColumn, String SortOrder, Integer MaxResults, String Filter) {
         
-         //Added for Quality check
-         List<String> returnFieldsAccessible=new List<String>();
-
         //always put a limit on the results
         if (MaxResults == null || MaxResults == 0) {
             MaxResults = 5;
-        }
-
-         //Added for Quality check
-         for(String field:ReturnFields){
-            if(isSafeField(field,ObjectName)){
-                returnFieldsAccessible.add(field);
-            }
-
         }
         
         SearchText = '%' + SearchText + '%';
@@ -56,9 +36,8 @@ public with Sharing class lookupfieldController {
         
         String sQuery =  'SELECT Id, ';
         
-         //Added for Quality check
-         if (returnFieldsAccessible != null && returnFieldsAccessible.Size() > 0) {
-            sQuery += String.join(returnFieldsAccessible, ',');
+        if (ReturnFields != null && ReturnFields.Size() > 0) {
+            sQuery += String.join(ReturnFields, ',');
         } else {
             sQuery += 'Name';   
         }
@@ -84,7 +63,9 @@ public with Sharing class lookupfieldController {
         }
         
         sQuery += ' LIMIT ' + MaxResults;
-       
+        
+        System.debug(sQuery);
+        
         List <sObject> searchResult = Database.query(sQuery);
         
         return searchResult;
@@ -92,22 +73,10 @@ public with Sharing class lookupfieldController {
     
     @AuraEnabled
     public static List<sObject> GetRecord(String ObjectName, List<String> ReturnFields, String Id) {
-             //Added for Quality check
-             List<String> returnFieldsAccessible=new List<String>();
-             
-         //Added for Quality check
-         for(String field:ReturnFields){
-            if(isSafeField(field,ObjectName)){
-                returnFieldsAccessible.add(field);
-            }
-
-        }
-
         String sQUERY = 'SELECT Id, ';
 
-         //Added for Quality check
-         if (returnFieldsAccessible != null && returnFieldsAccessible.Size() > 0) {
-            sQuery += String.join(returnFieldsAccessible, ',');
+        if (ReturnFields != null && ReturnFields.Size() > 0) {
+            sQuery += String.join(ReturnFields, ',');
         } else {
             sQuery += 'Name';   
         }
@@ -157,28 +126,6 @@ public with Sharing class lookupfieldController {
         details.iconName = findObjectIcon(ObjectName);
         
         return details;
-    }
-
-    @AuraEnabled
-    public static String getRecordTypeId(String objAPIName, String RecordTypeDeveloperName){
-        String recordTypeId = Schema.getGlobalDescribe().get(objAPIName).getDescribe().getRecordTypeInfosByDeveloperName()
-        .get(RecordTypeDeveloperName).getRecordTypeId();
-        return recordTypeId;
-    }
- //Added for Quality check
-     static boolean isSafeField(String fieldName, String objName){
-         Map <String, Schema.SObjectType> schemaMap = Schema.getGlobalDescribe();
-         SObjectType myObj = schemaMap.get(objName);
-        if (myObj.getDescribe().isAccessible() ) { 
-            SObjectField myField = myObj.getDescribe().fields.getMap().get(fieldName);
-            if(myField.getDescribe().isAccessible()){
-                return true;
-            }else{
-                return false;
-            }
-       
-        }
-         return false;
     }
     
     public class objectDetails {

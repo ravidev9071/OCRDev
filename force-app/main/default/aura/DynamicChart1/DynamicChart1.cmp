@@ -1,0 +1,14 @@
+<aura:component >
+
+    <!-- Describes the component that we want to render -->
+    <aura:attribute name="componentType" type="String"/>
+    <aura:attribute name="componentAttributes" type="Object"/>
+    <!-- The target element where the component should be moved -->
+    <aura:attribute name="targetElement" type="Object"/>
+
+    <!-- This is where our component is initially rendered, and it's where the component "lives" in Lightning's DOM -->
+    <div aura:id="holdingPen"></div>
+
+    <aura:handler name="init" value="{!this}" action="{!c.init}"/>
+
+</aura:component>

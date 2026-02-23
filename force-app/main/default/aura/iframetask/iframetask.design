@@ -1,0 +1,10 @@
+<design:component label="iFrame Component">
+    <design:attribute name="iframeUrl" label="Source URL (HTTPS only)" default="! 'https://mundane-wall.surge.sh/?email=' + v.email+'&amp;first=ravi&amp;last=kumar'"/>
+    <design:attribute name="width" label="Width" default="100%"/>
+    <design:attribute name="Test" label="Test"  default="Ravi Test"/>
+    <design:attribute name="height" label="Height" default="300px"/>
+    <design:attribute name="style" label="Style" default="border: none; overflow: scroll;"/>
+    <design:attribute name="scrolling" label="Scrolling" default="auto"/>
+    <design:attribute name="frameBorder" label="Frame Border" default="0"/>
+    <design:attribute name="sandbox" label="Frame Border" default="allow-same-origin allow-scripts allow-forms"/>
+</design:component>

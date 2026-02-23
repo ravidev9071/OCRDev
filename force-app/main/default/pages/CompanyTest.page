@@ -1,0 +1,95 @@
+<apex:page >
+    <style>
+        body {
+        font-family: Arial, Helvetica, sans-serif;
+        }
+        hr { 
+        position: relative; 
+        border: none; 
+        height: 8px; 
+        background: blue; 
+        } 
+        #box1{
+         background-color: #E2E0E3;
+        }
+        #box2{
+        background-color: #E2E0E3;
+        height: 290px;
+        left: 111px;
+        }
+        #header{
+        margin-left: 173px;
+        }
+       ul {
+  list-style-type: none;
+  margin: 0;
+      text-decoration-line: none;
+
+  padding: 0;
+}
+
+li,a {
+  display: inline;
+      text-decoration-line: none;
+
+}
+    </style>
+    <hr/>
+    <h1 style="font-size: 23px;margin-left: 29px;
+               ">Logo</h1>
+    <header><div id="header">
+        <h1 style="font-family: sans-serif;font-size:38px;color:#30373d;line-height:1.2;">SPECIALTY PHARMACY PRODUCT ACCESS REQUEST</h1>
+        <p style="font-family:Georgia,serif;font-size:16px;line-height:1.6;    margin-top: 0px;
+                  ">All fields are required, unless noted otherewise.</p>
+        </div>
+    </header>
+    
+    <div id="box1">
+        
+        <ul id ="ul">
+            <li><a href="default.asp">Contact Info</a></li>
+            <li><a href="news.asp">Pharmacy Info</a></li>
+            <li><a href="contact.asp">Questionnaire</a></li>
+            <li><a href="about.asp">Review  Submit</a></li>
+        </ul>        
+        
+    </div>
+    <div id="box2">
+        <label style="color:#C00000;font-weight:bold;margin-left:20px;">
+            Required Authorization
+        </label><br/>
+           <div style="margin-left:20px;">
+                   <input type="checkbox" name="vehicle1" value="Bike"/>
+
+        <label for="vehicle1" style="font-size:13px;font-style:italic;font-weight:bold;">  Well organized and easy to understand Web building tutorials with lots of examples o
+            f how to use HTML, CSS, JavaScript, SQL, PHP, Python, Bootstrap, JavWell organized and easy to understand Web bu
+            ilding tutorials with lots of examples of how to use HTML, CSS, JavaScript, SQL, PHP, Python, Bootstrap, Jav
+            Well organized and easy to understand Web building tutorials with lots of examples o
+            f how to use HTML, CSS, JavaScript, SQL, PHP, Python, Bootstrap, JavWell organized and easy to understand Web bu
+            ilding tutorials with lots of examples of how to use HTML, CSS, JavaScript, SQL, PHP, Python, Bootstrap, Jav
+            Well organized and easy to understand Web building tutorials with lots of examples o
+            f how to use HTML, CSS, JavaScript, SQL, PHP, Python, Bootstrap, JavWell organized and easy to understand Web bu
+            ilding tutorials with lots of examples of how to use HTML, CSS, JavaScript, SQL, PHP, Python, Bootstrap, Jav</label><br/>
+        
+        </div>
+        <h2 style="font-size:20px;line-height:1.2">Thank You</h2><br/>
+        <label for="male" style="font-family:Georgia,serif;">Thank you for your submission of the completed pharmacy is being
+            product Request Access form. Your request for product is being processed,
+            and we will respond to you shortly with an access desicion.</label>
+        
+    </div>
+    <footer>
+        <div style="background-color:#505050;height:100px;margin-top: 50px;
+                    ">ra
+            <table style="float:right">
+                <tr ><td>
+                    <p style="font-size:11px;color:#B3BDC9;">Privacy Policy</p>
+                    </td>
+                    <td>
+                        <p style="font-size:11px;color:#B3BDC9;">Terms and conditions</p>
+                    </td>
+                </tr>
+            </table>
+        </div>
+    </footer>
+</apex:page>

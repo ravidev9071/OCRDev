@@ -1,0 +1,10 @@
+<aura:component>
+    <ltng:require  scripts="{!join(',',$Resource.jq ,
+                            $Resource.highchart,
+                            $Resource.highchart3d, 
+                            $Resource.Highchartsexport)}" 
+                  afterScriptsLoaded="{!c.afterScriptsLoaded}"/>
+    <div class="slds-col">
+        <div id="container" aura:id="container" style="height: 400px;" /> 
+    </div>
+</aura:component>

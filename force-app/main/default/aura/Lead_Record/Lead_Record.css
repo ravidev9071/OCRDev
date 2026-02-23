@@ -1,0 +1,20 @@
+.THIS {
+}
+
+.THIS .col{
+    display: inline-block;
+    width: 12px;height: 15px;
+}
+.THIS .inlineblock{
+    display:inline-block;
+    margin-left: 13px;
+}
+.THIS a.slds-th__action.slds-text-link_reset{
+      background-color: #e8e8e8;
+}
+.THIS span.slds-truncate{
+        font-size: 12px;
+}
+.THIS th.slds-is-resizable.slds-is-sortable{
+  background-color: #d3f1d3 
+}

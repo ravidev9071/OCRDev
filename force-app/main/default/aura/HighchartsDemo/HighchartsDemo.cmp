@@ -1,0 +1,21 @@
+<aura:component implements="force:appHostable,flexipage:availableForAllPageTypes" access="global" >
+	<ltng:require scripts="{!join(',', 
+                        $Resource.l_staticresource + '/scripts/jQuery_V1.js', 
+                        $Resource.l_staticresource + '/scripts/highcharts.src.js',
+                        $Resource.l_staticresource + '/scripts/exporting.src.js',
+                        $Resource.l_staticresource + '/scripts/offline-exporting.src.js'
+                    )}"
+                  afterScriptsLoaded="{!c.afterLoad}" />
+
+    
+    <aura:attribute name="isResourcesLoaded" type="Boolean" default="false"/>
+
+    <aura:handler name="init" value="{!this}" action="{!c.doInit}"/>
+
+   <!-- <div class="drillDownCheckbox" style="height:25px;">
+            <ui:inputCheckbox aura:id="drillDownCheck" change="{!c.onCheck}"/>
+            <span class="drillDownSpan">Drill Down</span>
+    </div> -->   
+    <div aura:id="containerChart" id="container" style="height:600px; width: 90%; margin: 0 auto;">    
+    </div>
+</aura:component>

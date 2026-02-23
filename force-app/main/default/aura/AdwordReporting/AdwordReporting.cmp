@@ -1,0 +1,300 @@
+<aura:component controller="AccountAndContacts" implements="force:appHostable">
+    <aura:handler name="init" value="{!this}" action="{!c.doInit}"/>
+    <aura:attribute name="Test" type="boolean" default="false" />
+    <aura:attribute name="truthy" type="boolean" default="true" />
+    <aura:attribute name="Test1" type="Integer" default="0"  />
+    <aura:attribute name="account" type="Account[]"/>
+    <aura:attribute name="rks" type="String"/>
+    
+    <aura:attribute name="LoopTest" type="Account[]" />
+    <aura:attribute name="contact" type="Contact[]"/>
+    <aura:attribute name="Id" type="object" default=""/>
+    <aura:handler event="aura:waiting" action="{!c.showSpinner}"/>
+    <aura:handler event="aura:doneWaiting" action="{!c.hideSpinner}"/>
+    {!v.truthy}
+    {!v.rks}
+    String {!v.LoopTest.Phone}<br/>
+    <aura:iteration items="{!v.LoopTest}" var="lp" indexVar="index">
+        {!index} :{!lp.Rating}
+    </aura:iteration>
+    
+    <lightning:spinner aura:id="spinner" variant="brand" size="small" /> 
+    
+    <div class="demo-only slds-size_3-of-4 ">
+        
+        <div class="slds-media ">
+            <div class="slds-media__figure">
+                <span class="slds-avatar slds-avatar_large">
+                    <img alt="Person name" src="{!$Resource.clock}" title="User avatar" />
+                </span>
+            </div>
+            <div class="slds-media__body">
+                <p style="font-size: 32px;    color: white;
+                          ">Adwords Reporting</p>
+            </div>
+        </div>
+    </div>
+    <br/>
+    <div class="slds-border_top	"></div>
+    <br/>
+    <div class="demo-only slds-size_1-of-8 slds-m-left_x-large	">
+        <lightning:select aura:id="select" label=" " name="select" onchange="{! c.onChange }">
+            <option value="All Time">All Time</option>
+            <option value="My Contacts">My Contacts</option>
+            <option value="New Last Week">New Last Week</option>
+            <option value="All Contacts">All Contacts</option>
+            <option value="New This Week">New This Week</option>
+            <option value="Recently Viewed Contacts">Recently Viewed Contacts</option>
+        </lightning:select>
+    </div>
+    
+    <div class="slds-m-bottom_xx-large ">
+        <lightning:layout horizontalAlign="center">
+            <lightning:layoutItem size="3" padding="">
+                <lightning:input aura:id="txtget" 
+                                 name="Search"
+                                 onchange="{!c.searchcompany}"
+                                 placeholder="Enter Account name ......"
+                                 />
+            </lightning:layoutItem>
+            <lightning:layoutItem size="2" padding="">
+                <div class="slds-p-top_medium">
+                    <lightning:buttonIcon iconName="utility:search" 
+                                          variant="brand" 
+                                          onclick="{!c.searchcompany}"
+                                          alternativeText="Search" />
+                </div>
+            </lightning:layoutItem>
+        </lightning:layout>
+    </div>
+    <table  class="slds-table slds-table--bordered slds-table--cell-buffer" cellspacing="10">
+        <thead>
+            <tr class="slds-text-title--caps">
+                <th scope="col" style="background-color: rgb(216, 215, 214);">
+                    <b> <div class="slds-truncate" title="Account Name">Account Name</div></b>
+                </th>
+                <th scope="col" style="background-color: rgb(216, 215, 214);">
+                    <b> <div class="slds-truncate" title="Type">Type</div></b>
+                </th>
+                <th scope="col" style="background-color: rgb(216, 215, 214);">
+                    <b>  <div class="slds-truncate" title="Phone">Phone</div></b>
+                </th>
+                <th scope="col" style="background-color: rgb(216, 215, 214);">
+                    <b>  <div class="slds-truncate" title="Rating">Rating</div></b>
+                </th>
+                <th scope="col" style="background-color: rgb(216, 215, 214);"	>
+                    <b>	   <div class="slds-truncate" title="Employees">Employees</div></b>
+                </th>
+            </tr>
+        </thead>
+        <tbody>
+            <aura:iteration items="{!v.account}" var="ct" indexVar="index">
+                <tr>
+                    <th scope="row" data-label="First Name">
+                        <div class="slds-grid slds-gutters">
+                            <div class="slds-col slds-size_1-of-6">
+                                <span> 
+                                    <aura:if isTrue="{!and(ct.Id==v.Id,v.Test)}">  
+                                        <div onclick="{!c.sub}" data-record="{!index}">
+                                            <img style="height: 23px;" src="{!$Resource.min}"/>    
+                                        </div>
+                                        <aura:set attribute="else">
+                                            <div onclick="{!c.add}" data-record="{!index}">
+                                                <img style="height: 23px;" src="{!$Resource.max}"/>
+                                            </div>
+                                        </aura:set>
+                                    </aura:if>
+                                </span>
+                            </div>
+                            <div class="slds-col slds-size_6-of-12">
+                                <span><div class="slds-truncate" title="{! ct.Name }">{! ct.Name }</div></span>
+                            </div>
+                        </div>
+                    </th>
+                    <td data-label="Last Name">
+                        <div class="slds-truncate" title="{! ct.Type }">{! ct.Type }</div>
+                    </td>
+                    
+                    <td data-label="Phone">
+                        <aura:if isTrue="{!v.truthy}">
+                            <lightning:spinner aura:id="spinner" variant="brand" size="small" /> 
+                            <aura:set attribute="else">
+                                 <div class="slds-truncate" title="{! v.Phone }">{!v.rks }</div>
+                            </aura:set>
+                        </aura:if> 
+                    </td>
+                    <td data-label="Email">
+                        <aura:if isTrue="{!v.truthy}">
+                            <lightning:spinner aura:id="spinner1" variant="brand" size="small"/> 
+                            <aura:set attribute="else">
+                                <div class="slds-truncate" title="{! ct.Rating }">{! ct.Rating }</div>
+                            </aura:set>
+                        </aura:if> 
+                        
+                        
+                        
+                    </td>
+                    <td data-label="Email">
+                        <aura:if isTrue="{!v.truthy}">
+                            <lightning:spinner aura:id="spinner2" variant="brand" size="small"/> 
+                            <aura:set attribute="else">
+                                <div class="slds-truncate" title="{! ct.NumberOfEmployees }">{! ct.NumberOfEmployees }</div>
+                            </aura:set>
+                        </aura:if> 
+                        
+                        
+                    </td>
+                </tr>
+                <aura:if isTrue="{!and(ct.Id==v.Id,v.Test)}"> 
+                    <div style="width: 174%;
+                                margin-left: 21px;">
+                        <tr class="row_sno">
+                            <th  style="width: 8rem;
+                                        background-color: #95dfff;" scope="col" data-label="S.No">
+                                <div class="slds-grid slds-gutters">
+                                    <div class="slds-col slds-size_1-of-6">
+                                        <span> 
+                                            <b>  <div class="P" title="S.No">S.No</div></b>
+                                        </span>
+                                    </div>
+                                </div>
+                            </th>
+                            <th style="width: 20%;
+                                       background-color: #95dfff;" scope="col" data-label="Last Name">
+                                <div class="slds-grid slds-gutters">
+                                    <div class="slds-col slds-size_1-of-6">
+                                        <span> 
+                                            <b>  <div class="P" title="LastName">LastName </div></b>
+                                        </span>
+                                    </div>
+                                </div>
+                            </th>
+                            <th style="background-color: #95dfff;    width: 24%;
+                                       " scope="col" data-label="Phone">
+                                <div class="slds-grid slds-gutters">
+                                    <div class="slds-col slds-size_1-of-6">
+                                        <span> 
+                                            <b><div class="P" title="Phone">Phone</div></b>
+                                        </span>
+                                    </div>
+                                </div>
+                            </th>
+                            <td style="background-color: #95dfff;" scope="col" data-label="Email">
+                                <div class="slds-grid slds-gutters">
+                                    <div class="slds-col slds-size_1-of-6">
+                                        <span> 
+                                            <b>   <div class="P" title="Email">Email</div></b>
+                                        </span>
+                                    </div>
+                                </div>
+                            </td>
+                            <td style="width: 1%;background-color: #95dfff;" scope="col" data-label="Birthdate">
+                                <div class="slds-grid slds-gutters">
+                                    <div class="slds-col slds-size_1-of-6">
+                                        <span> 
+                                            <b> <div class="P" title="Birthdate">Birthdate</div></b>
+                                        </span>
+                                    </div>
+                                </div>
+                            </td>
+                        </tr>
+                    </div>
+                    <!--  <tr>
+                        <th style="background-color: #bbebff;" scope="col">
+                            <div class="slds-grid slds-gutters">
+                                <div class="slds-col slds-size_1-of-12">
+                                    <span> 
+                                        <div class="slds-truncate">S.No</div>
+                                    </span>
+                                </div>
+                            </div>
+                        </th>
+                        <th style="background-color: #bbebff;" scope="col">
+                            <div  class="T" title="Contact Name">Contact Name</div>
+                        </th>
+                        <th style="background-color: #bbebff;" scope="col">
+                            <div class="phone" title="Phone">Phone</div>
+                        </th> 
+                        <th style="background-color: #bbebff;" scope="col">
+                            <div class="Email" title="Email">Email</div>
+                        </th>
+                        <th style="background-color: #bbebff;" scope="col">
+                            <div class="x" title="Birthdate">Birthdate</div>
+                        </th>
+                    </tr>-->
+                    <div class="slds-scrollable " style="height: 16vh;
+                                                         width: 174%;
+                                                         margin-left: 21px;">
+                        <aura:iteration items="{!v.contact}" var="con" indexVar="index">
+                            <tr>
+                                <td style="width: 11%;
+                                           background-color: #e1f6ff;" scope="col" data-label="S.No">
+                                    <div class="slds-grid slds-gutters">
+                                        <div class="slds-col slds-size_1-of-6">
+                                            <span> 
+                                                <div class="P" title="{! ct.Name }">{! index+1 }</div>
+                                            </span>
+                                        </div>
+                                    </div>
+                                </td>
+                                <td style="width: 21%;
+                                           background-color: #e1f6ff;" scope="col" data-label="Last Name">
+                                    <div class="slds-grid slds-gutters">
+                                        <div class="slds-col slds-size_1-of-6">
+                                            <span> 
+                                                <div class="P" title="{! con.Name }">{! con.Name }</div>
+                                            </span>
+                                        </div>
+                                    </div>
+                                </td>
+                                
+                                <td style="width: 24%;
+                                           background-color: #e1f6ff;" scope="col" data-label="Phone">
+                                    
+                                    <div class="slds-grid slds-gutters">
+                                        <div class="slds-col slds-size_1-of-6">
+                                            <span> 
+                                                <div class="P" title="{! con.Phone }">{! con.Phone }</div>
+                                            </span>
+                                        </div>
+                                    </div>
+                                </td>
+                                <td style="background-color: #e1f6ff;" scope="col" data-label="Email">
+                                    <div class="slds-grid slds-gutters">
+                                        <div class="slds-col slds-size_1-of-6">
+                                            <span> 
+                                                <div class="P" title="{! con.Email }">{! con.Email }</div>
+                                            </span>
+                                        </div>
+                                    </div>
+                                </td>
+                                <td style="width: 1%;background-color: #e1f6ff;" scope="col" data-label="Birthdate">
+                                    <div class="slds-grid slds-gutters">
+                                        <div class="slds-col slds-size_1-of-6">
+                                            <span> 
+                                                <div class="P" title="{! con.Birthdate }">{! con.Birthdate }</div>
+                                            </span>
+                                        </div>
+                                    </div>
+                                </td>
+                            </tr>
+                        </aura:iteration>
+                    </div>
+                </aura:if>
+            </aura:iteration>
+        </tbody>
+    </table>
+    <!--   <lightning:spinner  style="margin-top: 267px !important;
+                              width: 3% !important;
+                              height: 20px !important;
+                              margin-left: 669px !important;" aura:id="spinner" variant="brand" size="small"/>
+   <lightning:spinner style="margin-top: 267px !important;
+                              width: 3% !important;
+                              height: 20px !important;
+                              margin-left: 833px !important;" aura:id="spinner1" variant="brand" size="small"/>
+    <lightning:spinner style="margin-top: 267px !important;
+                              width: 3% !important;
+                              height: 20px !important;
+                              margin-left: 1006px !important;" aura:id="spinner2" variant="brand" size="small"/>
+-->
+</aura:component>

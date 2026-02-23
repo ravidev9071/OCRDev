@@ -1,0 +1,30 @@
+<aura:component controller="show_custom_ob_cls" implements="force:appHostable,flexipage:availableForAllPageTypes,flexipage:availableForRecordHome,force:hasRecordId,forceCommunity:availableForAllPageTypes,force:lightningQuickAction" access="global" >
+    <aura:handler name="init" value="{! this }" action="{! c.init }"/>
+    <aura:attribute name="String" type="String[]"/>
+      <lightning:tabset selectedTabId="two">
+        <lightning:tab label="Custom object" id="one">
+           <div class="slds-m-around_x-large">
+            
+            <lightning:accordion allowMultipleSectionsOpen="true">
+                <aura:iteration items="{!v.String}" var="s">
+                    <lightning:accordionSection name="{!s}" label="{!s}">
+                        <aura:set attribute="body">
+                            <p><b>This is custom obj::::{!s}</b></p>
+                        </aura:set>
+                    </lightning:accordionSection>
+                </aura:iteration>
+            </lightning:accordion>
+            
+        </div>    
+        </lightning:tab>
+        <lightning:tab label="Item Two" id="two">
+            Two Content !
+        </lightning:tab>
+        <lightning:tab label="Item Three" id="three">
+            Three Content !
+        </lightning:tab>
+    </lightning:tabset>
+    
+   
+
+</aura:component>

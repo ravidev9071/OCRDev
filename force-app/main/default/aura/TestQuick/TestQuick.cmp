@@ -1,0 +1,28 @@
+<aura:component implements="force:lightningQuickActionwithoutheader" >
+    
+    <div class="modal-header slds-modal__header slds-size_1-of-1">
+        <center>Test purpose only</center>
+    </div>
+    
+    <div class="slds-modal__content slds-p-around--x-small slds-align_absolute-center slds-size_1-of-1 slds-is-relative">
+        <form class="slds-form--stacked">
+            <div class="slds-p-around_medium">
+                <lightning:recordEditForm aura:id="createAccountForm"
+                                          objectApiName="Project__c"
+                                          onsubmit="{!c.handleSubmit}">
+                    <lightning:messages />
+                    <lightning:inputField fieldName="Name" />
+                    
+                    <lightning:button  variant="brand" type="submit" name="Submit" label="submit" class="slds-m-top_medium"/>
+                    <lightning:button label="edit" title="Brand action" onclick="{! c.edit }" />
+                    
+                </lightning:recordEditForm>
+            </div>
+        </form>
+    </div>
+    
+    <div class="modal-footer slds-modal__footer slds-size_1-of-1">
+        <lightning:button label="Cancel" title="Neutral action" onclick="{! c.handleClick }"/>
+        <lightning:button variant="brand" label="Save" title="Brand action" onclick="{! c.handleClick }" />
+    </div>
+</aura:component>

@@ -1,0 +1,25 @@
+<aura:component implements="force:appHostable,flexipage:availableForAllPageTypes,flexipage:availableForRecordHome,force:hasRecordId" access="global" >
+    
+    <!--  <aura:method name="TestMethod" action="{!c.doClick}">
+        <aura:attribute name="childid" type="String"/>
+        <aura:attribute name="firstname" type="String"/>
+        <aura:attribute name="lastname" type="String"/>
+    </aura:method>
+    <aura:attribute name="id" type="String"/>
+    <aura:attribute name="name" type="String"/>
+    <aura:attribute name="lname" type="String"/>
+    child id :::: {!v.id}<br/>
+    child name :::: {!v.name}
+    child name :::: {!v.lname}-->
+    <!--<aura:handler name="init" value="{!this}" action="{!c.doInit}"/>
+    <aura:registerEvent name="myevent" type="c:myevent"/>
+    
+    -->
+    <aura:attribute name="id" type="String"/>
+    
+    <aura:handler event="c:myevent" action="{!c.handleComponentEvent}"/>
+<c:parentmethodtest/>
+    child cmp:::
+    {!v.id}
+   
+</aura:component>

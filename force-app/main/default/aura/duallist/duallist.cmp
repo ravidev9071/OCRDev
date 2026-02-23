@@ -1,0 +1,33 @@
+<aura:component implements="force:appHostable,flexipage:availableForAllPageTypes,flexipage:availableForRecordHome,force:hasRecordId" access="global" >
+    <aura:attribute name="options" type="List" default="[
+                                                        { label: 'English', value: 'en' },
+                                                        { label: 'German', value: 'de' },
+                                                        { label: 'Spanish', value: 'es' },
+                                                        { label: 'French', value: 'fr' },
+                                                        { label: 'Italian', value: 'it' },
+                                                        { label: 'Japanese', value: 'ja' }]"/>
+    <div class="slds-icon-eq slds-is-animated" title="Description of the icon when needed">
+        <div class="slds-icon-eq__bar"></div>
+        <div class="slds-icon-eq__bar"></div>
+        <div class="slds-icon-eq__bar"></div>
+        <span class="slds-assistive-text">Text alternative when needed</span>
+    </div>
+    <span class="slds-icon-typing slds-is-animated" title="User is typing">
+        <span class="slds-icon-typing__dot"></span>
+        <span class="slds-icon-typing__dot"></span>
+        <span class="slds-icon-typing__dot"></span>
+        <span class="slds-assistive-text">User is typing</span>
+    </span>
+    <p><lightning:formattedText value="Email salesforce.com and info.salesforce.com" /></p>
+    <p><lightning:formattedText value="Email info@salesforce.com" /></p>
+    <p><lightning:formattedText linkify="true" value="Email ravi907171@gmail.com salesforce.com and info.salesforce.com" /></p>
+    <p><lightning:formattedText linkify="true" value="Email info@salesforce.com" /></p>
+    <lightning:dualListbox name="languages"
+                           label= "Select Languages"
+                           sourceLabel="Available"
+                           selectedLabel="Selected"
+                           fieldLevelHelp="Select your preferred languages"
+                           options="{!v.options}"
+                           />
+    
+</aura:component>

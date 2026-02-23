@@ -1,0 +1,17 @@
+<apex:page controller="deleterow">
+    <apex:form >
+    <apex:pageBlock >
+   <apex:pageBlockTable value="{!acc}" var="a">
+       <apex:column headerValue="checkbox">
+            <apex:inputCheckbox value="{!a.Id}"/>
+        </apex:column>
+        <apex:column value="{!a.Id}"/>
+      <apex:column value="{!a.name}"/>
+        
+       
+    </apex:pageBlockTable>
+        </apex:pageBlock>
+        <apex:commandButton action="{!add}" value="Delete" id="theButton"/>
+
+        </apex:form>
+</apex:page>

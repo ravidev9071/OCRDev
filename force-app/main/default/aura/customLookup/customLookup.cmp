@@ -1,0 +1,67 @@
+<aura:component controller="customLookUpController" implements="force:appHostable,flexipage:availableForAllPageTypes,flexipage:availableForRecordHome,force:hasRecordId,forceCommunity:availableForAllPageTypes,force:lightningQuickAction" access="global">
+    
+    <aura:attribute name="selectedRecord" type="sObject" default="{}" description="Use,for store SELECTED sObject Record"/>
+    <aura:attribute name="listOfSearchRecords" type="List" description="Use,for store the list of search records which returns from apex class"/>
+    <aura:attribute name="SearchKeyWord" type="string"/>
+    <aura:attribute name="Message" type="String" default=""/>
+    <aura:attribute name="Test" type="Boolean" default="true"/>
+    <aura:attribute name="ravi" type="object" default=""/>
+    <aura:handler name="init" value="{!this}" action="{!c.doInit}"/>
+    
+    <aura:handler name="oSelectedRecordEvent" event="c:selectedsObjectRecordEvent" action="{!c.handleComponentEvent}"/>
+    <div class="slds-grid slds-wrap">
+        <div class="slds-col slds-size_1-of-3 slds-p-around_large">
+            <span>
+                <div onmouseleave="{!c.onblur}" aura:id="searchRes" class="slds-form-element slds-lookup slds-is-close" data-select="single">
+                    <label class="slds-form-element__label" for="lookup-348">Student Name</label>
+                    <div class="slds-form-element__control">
+                        <div class="slds-input-has-icon slds-input-has-icon--right">
+                            <div aura:id="lookup-pill" class="slds-pill-container slds-hide slds-p-left_xx-small">
+                                <lightning:pill class="pillSize" label="{!v.selectedRecord.Name}" name="{!v.selectedRecord.Name}" onremove="{! c.clear }"/>
+                            </div>
+                            
+                            <div aura:id="lookupField" class="slds-show">
+                                <lightning:icon class="slds-input__icon slds-show" iconName="utility:search" size="x-small" alternativeText="search"/>
+                                
+                                <aura:if isTrue="{! v.Test }">
+                                    <ui:inputText click="{!c.onfocus}" aura:id="findtxt" class="slds-lookup__search-input slds-input  slds-p-left_x-small" value="{!v.ravi}"/>
+                                    
+                                    <!--<aura:iteration var="item" items="{!v.listOfSearchRecords}" indexVar="index">
+                                        <aura:if isTrue="{! index == 0 }">
+                                            <div data-id="{!item.Id}" style="height: 31px;" onclick="{!c.onfocus}"> 
+                                                <ui:inputText click="{!c.onfocus}" aura:id="findtxt" class="slds-lookup__search-input slds-input  slds-p-left_x-small" value="{!item.Name}"/>
+                                            </div>
+                                        </aura:if>
+                                    </aura:iteration>-->
+                                    <aura:set attribute="else">
+                                        <ui:inputText click="{!c.onfocus}"  updateOn="keyup" keyup="{!c.keyPressController}" class="slds-lookup__search-input slds-input  slds-p-left_x-small" value="{!v.SearchKeyWord}" placeholder="search....."/>
+                                    </aura:set>
+                                </aura:if>
+                            </div>   
+                        </div>
+                    </div>
+                    <ul style="min-height:40px;margin-top:0px !important" class="slds-listbox slds-listbox_vertical slds-dropdown slds-dropdown_fluid slds-lookup__menu slds" role="listbox">
+                        <center> {!v.Message}</center>
+                        <aura:iteration items="{!v.listOfSearchRecords}" var="singleRec">
+                            <c:customLookupResult oRecord="{!singleRec}"/>
+                        </aura:iteration>
+                    </ul>
+                </div>
+            </span>
+        </div>
+    </div>
+    <lightning:layout class="highcharts-description">
+        <lightning:layoutItem flexibility="auto" >
+                    <aura:if isTrue="{!v.hideSpinner}"> 
+                        <div class="demo-only demo--inverse" style="height:6rem">
+                            <div role="status" class="slds-spinner slds-spinner_medium">
+                                <span class="slds-assistive-text">Loading</span>
+                                <div class="slds-spinner__dot-a"></div>
+                                <div class="slds-spinner__dot-b"></div>
+                            </div>
+                        </div></aura:if>
+                    <div aura:id="chart" class="slds-m-top_large,highcharts-description"/>
+                </lightning:layoutItem>
+    </lightning:layout>
+    
+</aura:component>

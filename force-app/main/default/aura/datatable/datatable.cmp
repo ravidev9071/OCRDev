@@ -1,0 +1,13 @@
+<aura:component controller="DisplayListofRecordsUsingDataTable">
+    <aura:attribute name="mycolumn" type="Object[]"/>
+     <aura:attribute name="abc" type="Integer" default="40"/>
+     <aura:attribute name="abc1" type="Integer" default="50"/>
+    <aura:attribute type="Lead[]" name="leadList"/>
+    <aura:handler name="init" value="{!this}" action="{!c.fetchLeads}"/>
+    {! v.abc}
+    {# v.abc1}
+    <lightning:datatable data="{!v.leadList }" 
+                         columns="{!v.mycolumn }" 
+                         keyField="id"
+                         hideCheckboxColumn="false" />
+</aura:component>

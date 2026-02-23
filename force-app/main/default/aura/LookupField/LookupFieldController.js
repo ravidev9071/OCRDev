@@ -5,7 +5,6 @@
         action.setParams({'ObjectName' : component.get("v.objectAPIName")});
         action.setCallback(this, function(response) {
             var details = response.getReturnValue();
-            component.set("v.IconName", details.iconName);
             component.set("v.objectLabel", details.label);
             component.set("v.objectLabelPlural", details.pluralLabel);
             if (selectedId == null || selectedId.trim().length <= 0) {
@@ -13,17 +12,6 @@
             }
         });
         $A.enqueueAction(action);
-
-        var actiongetId = component.get("c.getRecordTypeId");
-        actiongetId.setParams({
-                    'objAPIName' : component.get("v.objectAPIName"),
-                    'RecordTypeDeveloperName':component.get("v.recordTypeDeveloperName")
-                            });
-                            actiongetId.setCallback(this, function(response) {
-            var recordTypeId = response.getReturnValue();
-            component.set("v.recordTypeId", recordTypeId);
-        });
-        $A.enqueueAction(actiongetId);
         
         var returnFields =  component.get("v.returnFields"),
             queryFields =  component.get("v.queryFields");
@@ -177,11 +165,9 @@
     createNewRecord : function(component, event, helper) {
         var createRecordEvent = $A.get("e.force:createRecord"),
             objectName = component.get("v.objectAPIName"),
-            recordTypeId = component.get("v.recordTypeId"),
             returnFields = component.get("v.returnFields");
         createRecordEvent.setParams({
             "entityApiName": objectName,
-            "recordTypeId" : recordTypeId,
             "navigationLocation" : "LOOKUP",
             "panelOnDestroyCallback": function(event) {
                 let action = component.get("c.GetRecentRecords");
